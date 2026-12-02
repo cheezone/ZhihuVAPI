@@ -5,33 +5,31 @@
 使用新的配置和请求头来测试用户信息获取
 """
 
-import sys
-sys.path.insert(0, '.')
 
 def check_user_info():
     """测试获取用户信息"""
     try:
         import ZhihuVAPI as zhihu
         print("✅ ZhihuVAPI 导入成功")
-        
+
         # 测试用户URL
         test_users = [
             'https://www.zhihu.com/people/reseted1516084559515',
             'https://www.zhihu.com/people/zhihuadmin',
             'https://www.zhihu.com/people/CheezOne'
         ]
-        
+
         for user_url in test_users:
             print(f"\n🔍 测试用户: {user_url}")
             try:
                 user = zhihu.People(user_url)
                 print(f"✅ 用户对象创建成功")
-                
+
                 # 尝试获取基本信息
-                info_attrs = ['name', 'voteup_count', 'favorited_count', 
-                             'followers_count', 'question_count', 'answer_count', 
+                info_attrs = ['name', 'voteup_count', 'favorited_count',
+                             'followers_count', 'question_count', 'answer_count',
                              'articles_count', 'columns_count']
-                
+
                 print("📋 用户信息:")
                 for attr in info_attrs:
                     try:
@@ -42,7 +40,7 @@ def check_user_info():
                             print(f"  {attr}: 无法获取")
                     except Exception as e:
                         print(f"  {attr}: 获取失败 - {str(e)[:50]}")
-                
+
                 # 尝试获取用户的其他属性
                 print("\n🔍 用户对象属性:")
                 for attr in dir(user):
@@ -53,10 +51,10 @@ def check_user_info():
                                 print(f"  {attr}: {value}")
                         except:
                             pass
-                            
+
             except Exception as e:
                 print(f"❌ 获取用户信息失败: {e}")
-                
+
     except Exception as e:
         print(f"❌ 运行出错: {e}")
 
@@ -65,7 +63,7 @@ def check_api_endpoints():
     try:
         import ZhihuVAPI as zhihu
         from ZhihuVAPI.util import Session
-        
+
         print("\n🔧 测试API端点:")
         print(f"当前使用的headers:")
         for key, value in Session.headers.items():
@@ -73,14 +71,14 @@ def check_api_endpoints():
                 print(f"  {key}: {value[:50]}..." if len(str(value)) > 50 else f"  {key}: {value}")
             else:
                 print(f"  {key}: {value}")
-        
+
         # 测试一些基本的API调用
         test_urls = [
             'https://api.zhihu.com/people/zhihuadmin',
             'https://api.zhihu.com/people/self',
             'https://www.zhihu.com/api/v4/people/zhihuadmin'
         ]
-        
+
         for url in test_urls:
             print(f"\n🌐 测试API: {url}")
             try:
@@ -97,20 +95,20 @@ def check_api_endpoints():
                     print(f"  错误响应: {response.text[:200]}...")
             except Exception as e:
                 print(f"  ❌ 请求失败: {e}")
-                
+
     except Exception as e:
         print(f"❌ API测试出错: {e}")
 
 def main():
     print("🚀 改进后的 ZhihuVAPI 测试")
     print("=" * 60)
-    
+
     # 测试用户信息获取
     check_user_info()
-    
+
     # 测试API端点
     check_api_endpoints()
-    
+
     print("\n" + "=" * 60)
     print("🎉 测试完成！")
     print("\n💡 改进说明:")
