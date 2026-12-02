@@ -1,10 +1,8 @@
 from setuptools import setup, find_packages
-import ZhihuVAPI
 with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 setup(
     name='ZhihuVAPI',
-    version=ZhihuVAPI.__version__,
     keywords=['zhihu', 'network', 'http', 'crawler', 'JSON', 'api'],
     description='优雅地调用知乎(zhihu.com)上的数据',
     long_description=long_description,
@@ -15,8 +13,9 @@ setup(
     author_email='mycheez2000@gmail.com',
     packages=find_packages(),
     include_package_data=True,
+    python_requires='>=3.7',
     platforms='any',
-    install_requires=['requests>=2.10.0', 'pywin32'],
+    install_requires=['requests>=2.10.0', 'pywin32; sys_platform == "win32"'],
     classifiers=[
         'Development Status :: 3 - Alpha',
         'Environment :: Web Environment',

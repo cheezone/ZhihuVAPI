@@ -20,10 +20,8 @@ ZhihuVAPI 是一个可以让你以一种优雅的形式调用知乎数据的 Pyt
 
 ### 配置用户
 
-配置脚本使用的 `cookies`,一共有两种方法.
-
-1. 什么都不管,脚本会默认读取 Chrome 或者 Cent 的 cookies.如果你是其他类 Chrome 的浏览器,你可以在`config.py`的`cookiepath`自定义cookies文件的路径.
-2. 在`config.py`禁用`is_use_chrome_cookies`后,你可以在里面自定义`headers`.
+默认使用配置中的请求头。读取账户资料发生在第一次访问 `zhihu.self` 时。
+在 `config.py` 中配置自己的请求头。
 
 
 **Mac 用户需要设置自定义的 cookie 和 hash**
@@ -47,7 +45,7 @@ hash = 'a8bXXXXXXXXXXXXXXXX475'
 is_use_chrome_cookies = False
 ```
 
-使用 `pip install -U --no-dependencies ZhihuVAPI` 来下载依赖可以略过 pywin32 的依赖下载。
+macOS 和 Linux 安装时会自动跳过 Windows 专属依赖。
 
 
 ### 读取自己
