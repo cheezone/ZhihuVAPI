@@ -105,3 +105,6 @@ venv.bak/
 .mypy_cache/
 
 test.py
+
+# Local HTTP cookie jar
+/zhihu_cookies.txt

@@ -8,7 +8,7 @@
 import sys
 sys.path.insert(0, '.')
 
-def test_user_info():
+def check_user_info():
     """测试获取用户信息"""
     try:
         import ZhihuVAPI as zhihu
@@ -60,7 +60,7 @@ def test_user_info():
     except Exception as e:
         print(f"❌ 运行出错: {e}")
 
-def test_api_endpoints():
+def check_api_endpoints():
     """测试API端点"""
     try:
         import ZhihuVAPI as zhihu
@@ -106,10 +106,10 @@ def main():
     print("=" * 60)
     
     # 测试用户信息获取
-    test_user_info()
+    check_user_info()
     
     # 测试API端点
-    test_api_endpoints()
+    check_api_endpoints()
     
     print("\n" + "=" * 60)
     print("🎉 测试完成！")

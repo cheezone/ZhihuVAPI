@@ -5,7 +5,7 @@ log_switch = True
 # 控制是否输出信息日志,不喜欢的可以改为 False
 info_switch = True
 # 是否使用 Chrome 的 Cookies
-is_use_chrome_cookies = True
+is_use_chrome_cookies = False
 # 自定义使用的 Cookie 文件路径
 cookiepath = ''
 # 用户hash值，用于API调用
